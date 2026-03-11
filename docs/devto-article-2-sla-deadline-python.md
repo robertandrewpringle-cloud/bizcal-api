@@ -62,7 +62,7 @@ This is better but still wrong:
 
 ## The Right Tool: BizCal API's `/working-hours/deadline`
 
-[BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api) has a dedicated endpoint for this: `GET /working-hours/deadline`.
+[BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api) has a dedicated endpoint for this: `GET /working-hours/deadline`.
 
 You pass it:
 - `start` — the datetime when the SLA clock started (ISO 8601)
@@ -242,7 +242,7 @@ Store the deadline string in your ticket record. On each status check, compare `
 
 ## Get Started
 
-Subscribe on RapidAPI: [BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api)
+Subscribe on RapidAPI: [BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api)
 
 Free tier: 50 requests/day on US, UK, and AU calendars. Basic is $9.99/mo for 1,000 requests/day across all 15 countries.
 

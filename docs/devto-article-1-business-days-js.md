@@ -57,7 +57,7 @@ You can patch in a hardcoded holiday list, but then you're maintaining it foreve
 
 ## A Better Approach: Delegate the Calendar Math
 
-[BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api) handles business day calculations for 15 countries with full holiday awareness — including sub-national regions. You make a GET request, you get the answer.
+[BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api) handles business day calculations for 15 countries with full holiday awareness — including sub-national regions. You make a GET request, you get the answer.
 
 Let's rebuild the two examples above using real endpoints.
 
@@ -231,7 +231,7 @@ All support `country` and optional `region` parameters. 15 countries, ~200 regio
 
 ## Get Started
 
-Subscribe on RapidAPI: [BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api)
+Subscribe on RapidAPI: [BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api)
 
 The Free tier gives you 50 requests/day on US, UK, and AU calendars — enough to build and test. Basic is $9.99/mo for 1,000 requests/day across all 15 countries.
 

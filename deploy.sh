@@ -15,7 +15,7 @@ fi
 
 echo "==> Cloning repo"
 if [ ! -d "/opt/bizcal" ]; then
-    git clone https://github.com/YOUR_GITHUB_USERNAME/bizcal-api /opt/bizcal
+    git clone https://github.com/robertandrewpringle-cloud/bizcal-api /opt/bizcal
 fi
 cd /opt/bizcal
 

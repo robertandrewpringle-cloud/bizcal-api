@@ -129,7 +129,7 @@ console.log(await info.json());
 | Pro | $29.99/mo | 10,000 + /bulk endpoint |
 | Ultra | $99.99/mo | Unlimited |
 
-**[Subscribe on RapidAPI →](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api)**
+**[Subscribe on RapidAPI →](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api)**
 
 ## Tech
 

@@ -50,7 +50,7 @@ If your application serves German businesses, you need region-level holiday data
 
 ## Using BizCal API for Holiday-Aware Calculations
 
-[BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api) supports 15 countries with ~200 regional calendars. The `/holidays/list` endpoint returns all holidays for a given country, region, and year. The `/business-days/between` endpoint accepts `country` and `region` parameters and automatically excludes the correct holidays.
+[BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api) supports 15 countries with ~200 regional calendars. The `/holidays/list` endpoint returns all holidays for a given country, region, and year. The `/business-days/between` endpoint accepts `country` and `region` parameters and automatically excludes the correct holidays.
 
 Let's build a multi-country payroll business day calculator.
 
@@ -267,6 +267,6 @@ If your application does any date math that touches business days, working hours
 
 BizCal API handles the calendar data layer so you can focus on your application logic.
 
-**Subscribe on RapidAPI:** [BizCal API](https://rapidapi.com/YOUR_RAPIDAPI_USERNAME/api/bizcal-api)
+**Subscribe on RapidAPI:** [BizCal API](https://rapidapi.com/robertandrewpringle-cloud/api/bizcal-api)
 
 Free tier covers US, UK, and AU at 50 requests/day. Basic ($9.99/mo) unlocks all 15 countries at 1,000 requests/day. Pro ($29.99/mo) adds the `/bulk` endpoint for batching up to 50 calculations per request — useful for payroll batch jobs.
