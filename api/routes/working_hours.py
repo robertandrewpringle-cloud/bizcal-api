@@ -47,7 +47,7 @@ def add(
     _validate_timezone(timezone)
     _validate_country(country, region)
     result = add_working_hours(start, hours, timezone, country, region)
-    return {"start": start, "hours_added": hours, "result_datetime": result, "timezone": timezone}
+    return {"start": start, "hours_added": hours, "result_datetime": result, "timezone": timezone, "country": country, "region": region}
 
 
 @router.get("/deadline")

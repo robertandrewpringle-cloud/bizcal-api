@@ -12,6 +12,8 @@ def test_add_hours(client):
     assert r.status_code == 200
     data = r.json()
     assert "result_datetime" in data
+    assert "country" in data
+    assert "region" in data
 
 def test_deadline(client):
     r = client.get("/working-hours/deadline?start=2024-03-11T09:00:00&sla_hours=8&timezone=America/New_York")
