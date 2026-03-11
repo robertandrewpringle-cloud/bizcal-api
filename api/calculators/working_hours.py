@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, time, timezone
 from typing import Optional
 import zoneinfo
 from api.calculators.holidays import get_holidays
+from api.calculators.business_days import business_days_between
 
 WORK_START = time(9, 0)
 WORK_END = time(17, 0)
@@ -108,13 +109,11 @@ def calculate_deadline(
     country: Optional[str] = None,
     region: Optional[str] = None,
 ) -> dict:
-    # Determine working timezone from the start datetime if it is already aware
     tz_name = _resolve_timezone(start, timezone_name)
+    start_normalized = _ensure_tz(start, tz_name)
     deadline = add_working_hours(start, sla_hours, tz_name, country, region)
-    calendar_days = (deadline.date() - start.date()).days
-    # Count business days elapsed
-    from api.calculators.business_days import business_days_between
-    business_days = business_days_between(start.date(), deadline.date(), country, region)
+    calendar_days = (deadline.date() - start_normalized.date()).days
+    business_days = business_days_between(start_normalized.date(), deadline.date(), country, region)
     return {
         "deadline": deadline,
         "business_days_elapsed": business_days,
