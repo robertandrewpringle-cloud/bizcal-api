@@ -79,6 +79,10 @@ class TestNextHoliday:
         result = next_holiday(date(2024, 12, 25), "US")
         assert result["date"] > date(2024, 12, 25)
 
+    def test_unsupported_country_returns_none(self):
+        result = next_holiday(date(2024, 6, 1), "XX")
+        assert result is None
+
 
 class TestSupportedCountries:
     def test_returns_dict(self):

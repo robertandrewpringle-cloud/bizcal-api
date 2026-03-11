@@ -1,4 +1,5 @@
-from datetime import date, timedelta
+import copy
+from datetime import date
 from typing import Optional
 import holidays as holidays_lib
 
@@ -73,8 +74,8 @@ SUPPORTED_COUNTRIES = {
             "CM": "Castile-La Mancha", "CN": "Canary Islands",
             "CT": "Catalonia", "EX": "Extremadura", "GA": "Galicia",
             "IB": "Balearic Islands", "LO": "La Rioja", "MA": "Madrid",
-            "MC": "Region of Murcia", "ML": "Melilla", "MU": "Murcia",
-            "NA": "Navarre", "PV": "Basque Country", "RI": "La Rioja",
+            "MC": "Region of Murcia", "ML": "Melilla",
+            "NA": "Navarre", "PV": "Basque Country",
             "VC": "Valencian Community",
         },
     },
@@ -137,8 +138,8 @@ def get_holidays(year: int, country: str, region: Optional[str] = None) -> dict:
         return {}
     try:
         if region and region in SUPPORTED_COUNTRIES[country]["regions"]:
-            return holidays_lib.country_holidays(country, subdiv=region, years=year)
-        return holidays_lib.country_holidays(country, years=year)
+            return dict(holidays_lib.country_holidays(country, subdiv=region, years=year))
+        return dict(holidays_lib.country_holidays(country, years=year))
     except (KeyError, NotImplementedError):
         return {}
 
@@ -158,7 +159,7 @@ def list_holidays(year: int, country: str, region: Optional[str] = None) -> list
 
 def next_holiday(from_date: date, country: str, region: Optional[str] = None) -> Optional[dict]:
     """Return the next holiday after from_date (exclusive)."""
-    # Search up to 2 years ahead
+    # Search up to 3 years ahead (current year + 2)
     for year_offset in range(3):
         year = from_date.year + year_offset
         h = get_holidays(year, country, region)
@@ -170,4 +171,4 @@ def next_holiday(from_date: date, country: str, region: Optional[str] = None) ->
 
 def supported_countries() -> dict:
     """Return the full registry of supported countries and their regions."""
-    return SUPPORTED_COUNTRIES
+    return copy.deepcopy(SUPPORTED_COUNTRIES)
