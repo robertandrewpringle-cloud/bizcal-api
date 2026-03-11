@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, Field
 from typing import Any
 from datetime import date, datetime
@@ -7,7 +7,7 @@ from api.calculators.business_days import (
     subtract_business_days, next_business_day, previous_business_day,
 )
 from api.calculators.working_hours import working_hours_between, add_working_hours, calculate_deadline
-from api.calculators.holidays import get_holidays, is_holiday, list_holidays, next_holiday
+from api.calculators.holidays import get_holidays, list_holidays, next_holiday, supported_countries
 from api.calculators.calendar import week_number, quarter_info, fiscal_year_info, month_boundaries, nth_weekday, days_until, date_info
 
 router = APIRouter()
@@ -23,6 +23,8 @@ class BulkPayload(BaseModel):
 
 
 def _parse_date(val: Any) -> date:
+    if isinstance(val, datetime):
+        return val.date()
     if isinstance(val, date):
         return val
     return date.fromisoformat(str(val))
@@ -70,6 +72,47 @@ def _dispatch(endpoint: str, params: dict) -> Any:
             return list_holidays(int(params["year"]), params["country"], params.get("region"))
         elif endpoint == "holidays/next":
             return next_holiday(_parse_date(params["date"]), params["country"], params.get("region"))
+        elif endpoint == "holidays/countries":
+            return supported_countries()
+        elif endpoint == "working-hours/between":
+            # params["start"] and params["end"] are datetime strings (e.g. "2024-03-11T09:00:00");
+            # timezone-aware dispatch uses timezone_name, not _parse_date.
+            start_dt = datetime.fromisoformat(str(params["start"]))
+            end_dt = datetime.fromisoformat(str(params["end"]))
+            hours = working_hours_between(
+                start_dt, end_dt,
+                params.get("timezone", "UTC"),
+                params.get("country"), params.get("region"),
+            )
+            return {"working_hours": hours}
+        elif endpoint == "working-hours/add":
+            # params["start"] is a datetime string; params["hours"] is a float.
+            start_dt = datetime.fromisoformat(str(params["start"]))
+            result_dt = add_working_hours(
+                start_dt, float(params["hours"]),
+                params.get("timezone", "UTC"),
+                params.get("country"), params.get("region"),
+            )
+            return {"start": params["start"], "hours_added": float(params["hours"]), "result": result_dt}
+        elif endpoint == "working-hours/deadline":
+            # params["start"] is a datetime string; params["sla_hours"] is a float.
+            start_dt = datetime.fromisoformat(str(params["start"]))
+            return calculate_deadline(
+                start_dt, float(params["sla_hours"]),
+                params.get("timezone", "UTC"),
+                params.get("country"), params.get("region"),
+            )
+        elif endpoint == "calendar/month-boundaries":
+            return month_boundaries(
+                int(params["year"]), int(params["month"]),
+                params.get("country"), params.get("region"),
+            )
+        elif endpoint == "calendar/nth-weekday":
+            result = nth_weekday(
+                int(params["year"]), int(params["month"]),
+                int(params["n"]), int(params["weekday"]),
+            )
+            return {"date": result}
         else:
             return {"error": f"Unknown endpoint: {endpoint}"}
     except (KeyError, ValueError) as e:

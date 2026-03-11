@@ -37,3 +37,16 @@ def test_bulk_mixed_endpoints(client):
     r = client.post("/bulk", json=payload)
     assert r.status_code == 200
     assert len(r.json()["results"]) == 3
+
+def test_bulk_unknown_endpoint_returns_error_item(client):
+    payload = {"requests": [{"endpoint": "unknown/endpoint", "params": {}}]}
+    r = client.post("/bulk", json=payload)
+    assert r.status_code == 200
+    assert "error" in r.json()["results"][0]
+
+def test_bulk_missing_param_returns_error_item(client):
+    # business-days/between requires "start" and "end"
+    payload = {"requests": [{"endpoint": "business-days/between", "params": {}}]}
+    r = client.post("/bulk", json=payload)
+    assert r.status_code == 200
+    assert "error" in r.json()["results"][0]
