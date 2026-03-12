@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from api.routes.business_days import router as business_days_router
 from api.routes.working_hours import router as working_hours_router
 from api.routes.holidays import router as holidays_router
@@ -22,6 +23,11 @@ app.include_router(working_hours_router, prefix="/working-hours", tags=["Working
 app.include_router(holidays_router, prefix="/holidays", tags=["Holidays"])
 app.include_router(calendar_router, prefix="/calendar", tags=["Calendar"])
 app.include_router(bulk_router, tags=["Bulk"])
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", tags=["Health"])
